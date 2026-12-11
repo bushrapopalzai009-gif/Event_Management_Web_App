@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Horizon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🌐 Event Horizon</h1>
+    <p>Your ultimate event management platform</p>
+  </header>
+
+  <main>
+    <!-- Search Bar -->
+    <section class="search-section">
+      <input type="text" id="searchInput" placeholder="🔍 Search events by name or date..." />
+    </section>
+
+    <!-- Add Event Form -->
+    <section class="form-section">
+      <h2>Add New Event</h2>
+      <form id="eventForm">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="Enter event name" />
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group">
+          <label for="eventDesc">Event Description</label>
+          <textarea id="eventDesc" placeholder="Enter event description" rows="3"></textarea>
+        </div>
+        <p id="warningMsg" class="warning hidden">⚠️ All fields are required!</p>
+        <button type="submit" class="btn-add">Add Event</button>
+      </form>
+    </section>
+
+    <!-- Events List -->
+    <section class="events-section">
+      <h2>Upcoming Events</h2>
+      <div id="eventList" class="event-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Bushra Popalzai &copy; <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
