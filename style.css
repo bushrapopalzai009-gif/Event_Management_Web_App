@@ -6,8 +6,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f0f4f8;
-  color: #333;
+  background: #f5f5f5;
+  color: #111;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -15,65 +15,74 @@ body {
 
 /* ── Header ── */
 header {
-  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  background: #111;
   color: #fff;
   text-align: center;
   padding: 40px 20px;
+  border-bottom: 5px solid #e94560;
 }
 
 header h1 {
-  font-size: 2.8rem;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 header p {
   font-size: 1rem;
-  opacity: 0.75;
+  color: #aaa;
+  margin-top: 6px;
+  letter-spacing: 1px;
 }
 
 /* ── Main ── */
 main {
   flex: 1;
-  max-width: 900px;
+  max-width: 960px;
   width: 100%;
-  margin: 30px auto;
+  margin: 36px auto;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 32px;
 }
 
 /* ── Search ── */
 .search-section input {
   width: 100%;
-  padding: 12px 18px;
-  border: 2px solid #cdd5e0;
-  border-radius: 30px;
+  padding: 13px 20px;
+  border: 3px solid #111;
+  border-radius: 0;
   font-size: 1rem;
   outline: none;
-  transition: border 0.3s;
+  background: #fff;
+  box-shadow: 4px 4px 0px #111;
+  transition: box-shadow 0.15s;
 }
 
 .search-section input:focus {
-  border-color: #0f3460;
+  box-shadow: 6px 6px 0px #e94560;
 }
 
 /* ── Form Section ── */
 .form-section {
   background: #fff;
-  border-radius: 12px;
+  border: 3px solid #111;
   padding: 28px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 6px 6px 0px #111;
 }
 
 .form-section h2,
 .events-section h2 {
   margin-bottom: 20px;
-  font-size: 1.4rem;
-  color: #0f3460;
-  border-left: 4px solid #e94560;
-  padding-left: 10px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #111;
+  border-left: 5px solid #e94560;
+  padding-left: 12px;
 }
 
 .form-group {
@@ -83,49 +92,57 @@ main {
 }
 
 .form-group label {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   margin-bottom: 6px;
-  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #444;
 }
 
 .form-group input,
 .form-group textarea {
   padding: 10px 14px;
-  border: 2px solid #cdd5e0;
-  border-radius: 8px;
+  border: 2px solid #111;
+  border-radius: 0;
   font-size: 0.95rem;
   outline: none;
-  transition: border 0.3s;
+  background: #fafafa;
   resize: vertical;
+  transition: box-shadow 0.15s;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #0f3460;
+  box-shadow: 3px 3px 0px #e94560;
 }
 
 .btn-add {
-  background: linear-gradient(135deg, #e94560, #c0392b);
+  background: #e94560;
   color: #fff;
-  border: none;
-  padding: 12px 28px;
-  border-radius: 8px;
+  border: 3px solid #111;
+  padding: 12px 30px;
   font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 4px 4px 0px #111;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .btn-add:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(233,69,96,0.4);
+  box-shadow: 2px 2px 0px #111;
+  transform: translate(2px, 2px);
 }
 
 .warning {
   color: #e94560;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   margin-bottom: 10px;
-  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .hidden {
@@ -135,9 +152,9 @@ main {
 /* ── Events Section ── */
 .events-section {
   background: #fff;
-  border-radius: 12px;
+  border: 3px solid #111;
   padding: 28px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  box-shadow: 6px 6px 0px #111;
 }
 
 .event-list {
@@ -148,37 +165,46 @@ main {
 
 /* ── Event Card ── */
 .event-card {
-  background: #f7f9fc;
-  border-radius: 10px;
+  background: #fff;
+  border: 3px solid #111;
   padding: 20px;
-  border-left: 5px solid #0f3460;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 5px 5px 0px #111;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 
 .event-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  box-shadow: 2px 2px 0px #111;
+  transform: translate(3px, 3px);
 }
 
 .event-card.past {
   background: #e8e8e8;
-  border-left-color: #999;
-  opacity: 0.8;
+  border-color: #999;
+  box-shadow: 5px 5px 0px #999;
+  opacity: 0.75;
+}
+
+.event-card.past:hover {
+  box-shadow: 2px 2px 0px #999;
 }
 
 .event-card h3 {
-  font-size: 1.1rem;
-  color: #1a1a2e;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #111;
 }
 
 .event-card .date {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: #e94560;
-  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .event-card.past .date {
@@ -189,23 +215,29 @@ main {
   font-size: 0.9rem;
   color: #555;
   flex: 1;
+  line-height: 1.5;
 }
 
 .btn-delete {
-  align-self: flex-end;
-  background: transparent;
-  border: 2px solid #e94560;
-  color: #e94560;
+  align-self: flex-start;
+  background: #fff;
+  border: 2px solid #111;
+  color: #111;
   padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  box-shadow: 3px 3px 0px #111;
+  transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
 }
 
 .btn-delete:hover {
   background: #e94560;
   color: #fff;
+  border-color: #e94560;
+  box-shadow: 1px 1px 0px #111;
+  transform: translate(2px, 2px);
 }
 
 .no-events {
@@ -214,15 +246,20 @@ main {
   text-align: center;
   padding: 20px 0;
   grid-column: 1 / -1;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 /* ── Footer ── */
 footer {
-  background: #1a1a2e;
+  background: #111;
   color: #aaa;
   text-align: center;
-  padding: 18px;
+  padding: 20px;
   font-size: 0.9rem;
+  border-top: 5px solid #e94560;
+  letter-spacing: 1px;
 }
 
 /* ── Responsive ── */
