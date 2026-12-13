@@ -1,176 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Event Horizon</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Event Horizon — manage your upcoming events.">
+  <meta name="theme-color" content="#10152a">
+  <title>Event Horizon | Event Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <div class="toast" id="toast"></div>
-
-  <div class="overlay" id="overlay"></div>
-  <div class="confirm-dialog" id="confirmDialog">
-    <div class="confirm-header">
-      <span class="confirm-icon">⚠</span>
-      <h3>Delete Event?</h3>
-    </div>
-    <p id="confirmMsg">This action cannot be undone.</p>
-    <div class="confirm-actions">
-      <button class="btn-cancel" id="btnCancel">Cancel</button>
-      <button class="btn-confirm-delete" id="btnConfirmDelete">Delete</button>
-    </div>
-  </div>
-
-  <div class="modal" id="eventModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title-row">
-          <span class="modal-category-tag" id="modalCategory"></span>
-          <span class="modal-status" id="modalStatus"></span>
-        </div>
-        <button class="modal-close" id="modalClose">✕</button>
-      </div>
-      <h2 class="modal-event-name" id="modalName"></h2>
-      <div class="modal-date" id="modalDate"></div>
-      <div class="modal-countdown" id="modalCountdown"></div>
-      <p class="modal-desc" id="modalDesc"></p>
-    </div>
-  </div>
-
-  <header>
-    <div class="header-ticker">
-      <span class="ticker-dot"></span>
-      <span class="ticker-text">Live Event Dashboard</span>
-      <span class="ticker-sep">·</span>
-      <span id="liveClock"></span>
-      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
-        <span id="themeIcon">🌙</span>
-      </button>
-    </div>
-    <div class="header-inner">
-      <div class="header-eyebrow">Event Management Platform</div>
-      <h1>Event<span class="accent-word"> Horizon</span></h1>
-      <p>Manage, discover, and track your events — all in one place</p>
-      <div class="stats-bar">
-        <div class="stat"><span id="statTotal">0</span><label>Total</label></div>
-        <div class="stat"><span id="statUpcoming">0</span><label>Upcoming</label></div>
-        <div class="stat"><span id="statPast">0</span><label>Past</label></div>
-        <div class="stat"><span id="statThisWeek">0</span><label>This Week</label></div>
-      </div>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Event Horizon home">
+      <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Event <strong>Horizon</strong></span>
+    </a>
+    <div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Dark mode</span></button><a class="header-link" href="#events">Explore events <span aria-hidden="true">↗</span></a></div>
   </header>
 
-  <div class="spotlight" id="spotlight" style="display:none">
-    <div class="spotlight-inner">
-      <div class="spotlight-label">⚡ Next Upcoming Event</div>
-      <div class="spotlight-name" id="spotlightName"></div>
-      <div class="spotlight-countdown" id="spotlightCountdown"></div>
-    </div>
-  </div>
-
-  <main>
-    <div class="toolbar">
-      <div class="search-wrapper">
-        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Search events by name, date or category..." />
-        <span class="search-shortcut">⌘K</span>
-      </div>
-      <div class="toolbar-right">
-        <select id="sortSelect" class="sort-select">
-          <option value="date-asc">Date ↑</option>
-          <option value="date-desc">Date ↓</option>
-          <option value="name-asc">Name A–Z</option>
-          <option value="name-desc">Name Z–A</option>
-        </select>
-        <div class="view-toggle">
-          <button class="view-btn active" id="viewGrid" title="Grid view">⊞</button>
-          <button class="view-btn" id="viewList" title="List view">☰</button>
-        </div>
-      </div>
-    </div>
+  <main id="top" class="page-shell">
+    <section class="workspace-intro" aria-labelledby="page-title"><div><p class="eyebrow"><span></span> CS 224 <b>/</b> WEB TECHNOLOGIES</p><h1 id="page-title">Event schedule</h1><p class="workspace-subtitle">Plan, review, and keep every event moving.</p></div><div class="course-stamp"><strong>UET</strong><span>PESHAWAR</span></div></section>
 
     <div class="content-grid">
-      <aside class="form-section">
-        <div class="section-header">
-          <div class="section-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </div>
-          <h2>New Event</h2>
+      <section id="events" class="events-section" aria-labelledby="events-title">
+        <div class="section-heading">
+          <div><p class="eyebrow small">THE SCHEDULE</p><h2 id="events-title">Upcoming events<span class="heading-mark">.</span></h2></div>
+          <span id="eventCount" class="event-count" aria-live="polite"></span>
         </div>
-        <div class="form-body">
-          <form id="eventForm">
-            <div class="form-group">
-              <label for="eventName">Event Name</label>
-              <input type="text" id="eventName" placeholder="e.g. Tech Summit 2025" maxlength="60" />
-              <span class="char-counter" id="nameCounter">0 / 60</span>
-            </div>
-            <div class="form-group">
-              <label for="eventCategory">Category</label>
-              <select id="eventCategory" class="form-select">
-                <option value="Tech">💻 Tech</option>
-                <option value="Music">🎵 Music</option>
-                <option value="Art">🎨 Art</option>
-                <option value="Business">💼 Business</option>
-                <option value="Sports">⚽ Sports</option>
-                <option value="Food">🍕 Food</option>
-                <option value="Other">📌 Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="eventDate">Date</label>
-              <input type="date" id="eventDate" />
-            </div>
-            <div class="form-group">
-              <label for="eventDesc">Description <span class="label-opt">(optional)</span></label>
-              <textarea id="eventDesc" placeholder="What's this event about?" rows="3" maxlength="200"></textarea>
-              <span class="char-counter" id="descCounter">0 / 200</span>
-            </div>
-            <p id="warningMsg" class="warning hidden">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Name and date are required
-            </p>
-            <button type="submit" class="btn-add">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Event
-            </button>
-          </form>
-        </div>
-      </aside>
-
-      <section class="events-section">
-        <div class="events-header">
-          <div class="section-header">
-            <div class="section-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="0"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <h2>All Events</h2>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-tab active" data-filter="all">All</button>
-            <button class="filter-tab" data-filter="upcoming">Upcoming</button>
-            <button class="filter-tab" data-filter="past">Past</button>
-            <button class="filter-tab" data-filter="week">This Week</button>
-          </div>
-        </div>
-        <div class="category-chips" id="categoryChips"></div>
-        <div id="eventList" class="event-list grid-view"></div>
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="Search by event name or date" aria-label="Search events by name or date"></label>
+        <div id="eventList" class="event-list" aria-live="polite"></div>
       </section>
+
+      <aside class="form-panel" aria-labelledby="form-title">
+        <div class="form-panel-top"><span class="form-index">01</span><span class="form-tag">NEW ENTRY</span></div>
+        <p class="eyebrow small">ADD TO THE SCHEDULE</p>
+        <h2 id="form-title">Create an event</h2>
+        <p class="form-intro">Add the key details and it will appear in your event list.</p>
+        <form id="eventForm" novalidate>
+          <label class="field" for="eventName"><span>Event name</span><input id="eventName" name="eventName" type="text" placeholder="e.g. Annual Tech Conference" required></label>
+          <label class="field" for="eventDate"><span>Event date</span><input id="eventDate" name="eventDate" type="date" required></label>
+          <label class="field" for="eventDesc"><span>Description</span><textarea id="eventDesc" name="eventDesc" rows="4" placeholder="What is this event about?" required></textarea></label>
+          <p id="warningMsg" class="warning-message" role="alert" hidden>Please complete all fields before adding the event.</p>
+          <button class="submit-button" type="submit"><span>Add event</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-note"><span aria-hidden="true">✳</span> Every great event starts with a plan.</p>
+      </aside>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>Crafted by <strong>Bushra Popalzai</strong></span>
-      <span class="footer-dot">·</span>
-      <span>Event Horizon &copy; <span id="yearFooter"></span></span>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+  <footer class="site-footer"><span>Event Horizon <i>·</i> Event Management</span><span>Designed by Bushra Popalzai <i>·</i> <span id="currentYear"></span></span></footer>
 </body>
 </html>
+
+
+
