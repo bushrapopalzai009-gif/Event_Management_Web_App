@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Event Horizon — manage your upcoming events.">
-  <meta name="theme-color" content="#10152a">
+  <meta name="description" content="Event Horizon — a modern workspace for planning and managing events.">
+  <meta name="theme-color" content="#111a2e">
   <title>Event Horizon | Event Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,45 +15,58 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Event Horizon home">
-      <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>Event <strong>Horizon</strong></span>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">EVENT<span>HORIZON</span></span>
     </a>
-    <div class="header-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Dark mode</span></button><a class="header-link" href="#events">Explore events <span aria-hidden="true">↗</span></a></div>
+    <nav class="header-actions" aria-label="Main navigation">
+      <a class="header-link" href="#events">Schedule <span aria-hidden="true">↘</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Dark mode</span></button>
+    </nav>
   </header>
-
   <main id="top" class="page-shell">
-    <section class="workspace-intro" aria-labelledby="page-title"><div><p class="eyebrow"><span></span> CS 224 <b>/</b> WEB TECHNOLOGIES</p><h1 id="page-title">Event schedule</h1><p class="workspace-subtitle">Plan, review, and keep every event moving.</p></div><div class="course-stamp"><strong>UET</strong><span>PESHAWAR</span></div></section>
-
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> CS 224 <b>/</b> WEB TECHNOLOGIES</p>
+        <h1 id="page-title">Events, in<br><span>good order.</span></h1>
+        <p class="hero-description">A focused workspace to keep every gathering, deadline, and detail on track.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">EH<i></i></div>
+        <span class="orbit-label label-top">PLAN WITH PURPOSE</span><span class="orbit-label label-bottom">UET PESHAWAR <b>·</b> CS 224</span>
+      </div>
+      <div class="hero-foot"><span>EVENT OPERATIONS / DASHBOARD</span><a href="#events">View schedule <b>↓</b></a></div>
+    </section>
+    <section class="summary-strip" aria-label="Event summary">
+      <div class="summary-title"><span class="summary-pulse"></span> SCHEDULE OVERVIEW</div>
+      <div class="summary-item"><span>ALL EVENTS</span><strong id="totalCount">0</strong></div>
+      <div class="summary-item"><span>UPCOMING</span><strong id="upcomingCount">0</strong></div>
+      <div class="summary-item"><span>PAST</span><strong id="pastCount">0</strong></div>
+    </section>
     <div class="content-grid">
       <section id="events" class="events-section" aria-labelledby="events-title">
         <div class="section-heading">
-          <div><p class="eyebrow small">THE SCHEDULE</p><h2 id="events-title">Upcoming events<span class="heading-mark">.</span></h2></div>
+          <div><p class="eyebrow section-kicker">YOUR EVENT BOARD</p><h2 id="events-title">The schedule<span>.</span></h2></div>
           <span id="eventCount" class="event-count" aria-live="polite"></span>
         </div>
-        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="Search by event name or date" aria-label="Search events by name or date"></label>
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search events by name or date</span><input type="search" id="searchInput" placeholder="Search the schedule…" autocomplete="off"></label>
         <div id="eventList" class="event-list" aria-live="polite"></div>
       </section>
-
       <aside class="form-panel" aria-labelledby="form-title">
-        <div class="form-panel-top"><span class="form-index">01</span><span class="form-tag">NEW ENTRY</span></div>
-        <p class="eyebrow small">ADD TO THE SCHEDULE</p>
-        <h2 id="form-title">Create an event</h2>
-        <p class="form-intro">Add the key details and it will appear in your event list.</p>
+        <div class="form-panel-top"><span class="form-index">01</span><span class="form-tag">NEW EVENT</span></div>
+        <p class="eyebrow form-kicker">MAKE IT HAPPEN</p>
+        <h2 id="form-title">Add to the<br>calendar.</h2>
+        <p class="form-intro">Give your next gathering a place on the schedule.</p>
         <form id="eventForm" novalidate>
-          <label class="field" for="eventName"><span>Event name</span><input id="eventName" name="eventName" type="text" placeholder="e.g. Annual Tech Conference" required></label>
-          <label class="field" for="eventDate"><span>Event date</span><input id="eventDate" name="eventDate" type="date" required></label>
-          <label class="field" for="eventDesc"><span>Description</span><textarea id="eventDesc" name="eventDesc" rows="4" placeholder="What is this event about?" required></textarea></label>
-          <p id="warningMsg" class="warning-message" role="alert" hidden>Please complete all fields before adding the event.</p>
+          <label class="field" for="eventName"><span>Event name <b>01</b></span><input id="eventName" name="eventName" type="text" maxlength="90" placeholder="e.g. Annual Tech Conference" required></label>
+          <label class="field" for="eventDate"><span>Event date <b>02</b></span><input id="eventDate" name="eventDate" type="date" required></label>
+          <label class="field" for="eventDesc"><span>Description <b>03</b></span><textarea id="eventDesc" name="eventDesc" rows="4" maxlength="320" placeholder="What should guests know?" required></textarea></label>
+          <p id="warningMsg" class="warning-message" role="alert" hidden>Please complete all three fields before adding this event.</p>
           <button class="submit-button" type="submit"><span>Add event</span><span aria-hidden="true">↗</span></button>
         </form>
-        <p class="form-note"><span aria-hidden="true">✳</span> Every great event starts with a plan.</p>
+        <p class="form-note"><span aria-hidden="true">✳</span> Good plans make room for good moments.</p>
       </aside>
     </div>
   </main>
-
-  <footer class="site-footer"><span>Event Horizon <i>·</i> Event Management</span><span>Designed by Bushra Popalzai <i>·</i> <span id="currentYear"></span></span></footer>
+  <footer class="site-footer"><span class="footer-brand">EVENT HORIZON <i>·</i> EVENT MANAGEMENT</span><span>Designed by Bushra Popalzai <i>·</i> <span id="currentYear"></span></span></footer>
 </body>
 </html>
-
-
-
